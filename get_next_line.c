@@ -1,0 +1,73 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sitrakaa <sitrakaa@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/17 11:13:46 by sitrakaa          #+#    #+#             */
+/*   Updated: 2026/05/11 11:24:59 by sitrakaa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "get_next_line.h"
+
+static int	ft_has_sep(char *stash)
+{
+	size_t	k;
+
+	k = 0;
+	while (stash[k] && stash[k] != SEP)
+		k++;
+	return (stash[k] == SEP);
+}
+
+static char	*ft_append_block(char *stash, char *block, int bytes)
+{
+	char	*tmp;
+
+	block[bytes] = '\0';
+	tmp = stash;
+	stash = ft_strjoin(stash, block);
+	free(tmp);
+	return (stash);
+}
+
+char	*ft_read_to_stash(char *stash, int fd)
+{
+	char	*block;
+	int		bytes;
+
+	block = malloc(BUFFER_SIZE + 1);
+	if (!block)
+		return (NULL);
+	bytes = 1;
+	while (bytes > 0)
+	{
+		bytes = read(fd, block, BUFFER_SIZE);
+		if (bytes == -1)
+			return (free(block), free(stash), NULL);
+		stash = ft_append_block(stash, block, bytes);
+		if (!stash || ft_has_sep(stash))
+			break ;
+	}
+	free(block);
+	if (stash && !stash[0])
+		return (free(stash), NULL);
+	return (stash);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*stash;
+	char		*line;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	stash = ft_read_to_stash(stash, fd);
+	if (!stash)
+		return (NULL);
+	line = ft_extract_line(stash);
+	stash = ft_update_stash(stash);
+	return (line);
+}
