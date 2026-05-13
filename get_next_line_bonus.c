@@ -1,14 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sitrakaa <sitrakaa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sitrakaa <sitrakaa@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/20 13:10:36 by sitrakaa          #+#    #+#             */
-/*   Updated: 2026/05/11 11:25:29 by sitrakaa         ###   ########.fr       */
+/*   Created: 2026/04/20 13:23:36 by sitrakaa          #+#    #+#             */
+/*   Updated: 2026/05/11 23:33:48 by sitrakaa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "get_next_line_bonus.h"
 
 static int	ft_has_sep(char *stash)
